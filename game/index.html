@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a timed maze of shards and exits</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="layout">
+  <section id="stage-panel">
+    <canvas id="maze-canvas" width="860" height="640" aria-label="Lantern Labyrinth maze"></canvas>
+    <div id="overlay"><div id="overlay-card"></div></div>
+  </section>
+  <aside id="side-panel">
+    <h1>🏮 Lantern Labyrinth</h1>
+    <p id="level-line">Level 1</p>
+    <div id="hud-grid">
+      <div class="hud-box"><span class="hud-label">⏱ TIME</span><strong id="hud-timer">00:00.0</strong><small id="hud-best">Best —</small></div>
+      <div class="hud-box"><span class="hud-label">👣 STEPS</span><strong id="hud-steps">0</strong><small id="hud-par">par —</small></div>
+      <div class="hud-box wide"><span class="hud-label">◆ LANTERN SHARDS</span><strong id="hud-shards">◇◇</strong><small id="hud-shard-label">Collect shards to unlock the exit</small></div>
+    </div>
+    <p id="objective-line">Find the shards, then escape.</p>
+    <div id="minimap-box">
+      <div id="minimap-head"><span>🗺 MAP — fills in as you explore</span><span id="hud-explored">0% mapped</span></div>
+      <canvas id="minimap-canvas" width="300" height="196" aria-label="Explored map"></canvas>
+      <p class="legend"><span class="dot you"></span>you <span class="dot shard"></span>shard <span class="dot exit"></span>exit <span class="dot trail"></span>your trail</p>
+    </div>
+    <div id="controls">
+      <button id="btn-pulse" type="button">✦ Compass pulse (Space) <span id="pulse-count"></span></button>
+      <button id="btn-restart" type="button">↻ Restart level (R)</button>
+      <button id="btn-mute" type="button">🔊 Sound (M)</button>
+    </div>
+    <div id="level-picker" aria-label="Choose level"></div>
+    <p class="howto"><b>Move</b> WASD / arrows, or <b>click a corridor</b> to walk there (cyan dots preview the route).
+    Collect every ◆ shard to unlock the green <b>EXIT</b>. Pink ▶ gates are one-way. Wrong turns cost time and steps — beat par for ★★★.</p>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
